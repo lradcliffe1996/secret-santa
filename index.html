@@ -31,4 +31,219 @@ label{display:block;font-weight:800;font-size:15px;margin:12px 0 4px}
 input,textarea,select{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 12px;min-height:46px}
 textarea{min-height:130px;resize:vertical}
 .row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.row>*{flex:1 1 140px}
-.btn{border:0;border-radius:12px;min-height:46px;padding:1
+.btn{border:0;border-radius:12px;min-height:46px;padding:10px 16px;font-weight:800;background:var(--red);color:#fff}
+.btn.alt{background:var(--pine2);color:var(--pine)}.btn.ghost{background:transparent;color:var(--red);border:1.5px solid var(--line)}
+.btn.go{background:var(--pine);color:light-dark(#fff,#0d2216)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.wide{width:100%;margin-top:12px}
+.note{border-radius:12px;padding:10px 12px;margin:10px 0;font-size:15px;background:var(--red2);color:var(--ink)}
+.note.ok{background:var(--pine2)}
+.budget{display:flex;align-items:center;gap:12px;background:var(--pine);color:light-dark(#fff,#0d2216);border-radius:16px;padding:14px 16px;margin-bottom:16px}
+.budget b{font-family:"Lilita One";font-size:30px;font-weight:400;white-space:nowrap}
+.budget span{font-size:15px;line-height:1.35}
+.tag{position:relative;margin:6px 0 18px;padding:26px 22px 24px 54px;background:var(--gold);color:#3a2306;border-radius:14px 26px 26px 14px;clip-path:polygon(34px 0,100% 0,100% 100%,34px 100%,0 50%);transform-origin:0 50%;animation:swing .9s cubic-bezier(.3,1.5,.5,1) both}
+.tag::before{content:"";position:absolute;left:20px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px #c08f2c}
+.tag small{display:block;font-weight:800;font-size:15px;opacity:.8}
+.tag strong{display:block;font-family:"Lilita One";font-weight:400;font-size:clamp(36px,11vw,56px);line-height:1.02;overflow-wrap:anywhere;margin:4px 0}
+@keyframes swing{from{transform:rotate(-14deg);opacity:0}to{transform:none;opacity:1}}
+.wish{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--pine2);border-radius:12px;padding:12px 14px;margin:0}
+.evs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.evs button{width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:12px 14px;min-height:56px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.evs button[aria-current=true]{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}
+.pill{font-size:13px;font-weight:800;border-radius:99px;padding:3px 10px;white-space:nowrap;background:var(--red2);color:var(--red)}
+.pill.ok{background:var(--pine2);color:var(--pine)}
+.pp{list-style:none;margin:0;padding:0}
+.pp li{border-top:1px solid var(--line);padding:12px 0}
+.pr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.pr b{font-size:17px;flex:1 1 auto}
+.x{border:0;background:none;color:var(--mute);min-height:44px;min-width:44px;font-weight:800}
+details summary{cursor:pointer;color:var(--pine);font-weight:800;font-size:15px;min-height:36px;display:flex;align-items:center;gap:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:6px 0 2px}
+.chips button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font-weight:600}
+.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff;text-decoration:line-through}
+.chips button:disabled{opacity:.5}
+.pairs{list-style:none;padding:0;margin:8px 0 0}.pairs li{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.confirm{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+</style>
+</head>
+<body>
+<header>
+  <svg class="snow" aria-hidden="true"><defs><g id="f"><path d="M0-9V9M-8-4.5 8 4.5M-8 4.5 8-4.5" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></g></defs><use href="#f" x="8%" y="22%"/><use href="#f" x="30%" y="70%"/><use href="#f" x="56%" y="18%"/><use href="#f" x="74%" y="62%"/><use href="#f" x="92%" y="28%"/><use href="#f" x="45%" y="48%"/></svg>
+  <div class="wrap">
+    <div class="brand">
+      <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true"><rect x="7" y="20" width="38" height="27" rx="4" fill="#fff"/><rect x="4" y="13" width="44" height="10" rx="3" fill="#fff"/><rect x="23" y="13" width="6" height="34" fill="var(--gold)"/><path d="M26 13c-6-10-15-6-11-1 2 2 7 1 11 1Zm0 0c6-10 15-6 11-1-2 2-7 1-11 1Z" fill="var(--gold)"/></svg>
+      <div><h1>Secret Santa</h1><p>Draw names, keep secrets, share wishlists</p></div>
+    </div>
+    <nav id="tabs"><button data-act="tab" data-v="me">My draw</button><button data-act="tab" data-v="admin">Organiser</button></nav>
+  </div>
+</header>
+<main class="wrap" id="app"><div class="card"><h2>Unwrapping…</h2><p class="mute">Loading your Secret Santa.</p></div></main>
+
+<script type="module">
+import {firebaseConfig} from "./config.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,collection,doc,setDoc,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rid=()=>Math.random().toString(36).slice(2,10);
+const norm=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
+const enc=(id,salt)=>btoa(salt+':'+id.split('').reverse().join(''));
+const dec=(s,salt)=>{try{const t=atob(s);return t.startsWith(salt+':')?t.slice(salt.length+1).split('').reverse().join(''):null}catch(e){return null}};
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const clone=o=>JSON.parse(JSON.stringify(o||{}));
+const money=n=>'£'+(Number(n)||25);
+const fmtDate=d=>{if(!d)return'';const[y,m,da]=d.split('-').map(Number);return new Date(y,m-1,da).toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'long'})};
+
+let db=null,auth=null,setup=false,admin=false,events=[],wishes={},loaded=false,offline=false;
+let view=location.hash==='#admin'?'admin':'me',sel=ls.get('ss-sel'),meEv=ls.get('ss-ev'),flash=null,draft=null;
+let confirmFor=null,showPairs=false;const openEx=new Set();
+let q=Promise.resolve();
+const put=(path,body)=>(q=q.then(()=>setDoc(doc(db,...path.split('/')),body).then(()=>true)).catch(e=>{say(e&&e.code==='permission-denied'?'That wasn\'t allowed — organisers need to sign in first.':'Couldn\'t save — please check your connection and try again.',true);return false}));
+const del=path=>(q=q.then(()=>deleteDoc(doc(db,...path.split('/')))).catch(()=>say('Couldn\'t delete — please try again.',true)));
+function say(t,bad){flash={t,bad};render()}
+
+const ev=id=>events.find(e=>e.id===id);
+const opts=(e,p)=>e.people.filter(o=>o.id!==p.id&&!(p.ex||[]).includes(o.id));
+const wishOf=(eid,pid)=>wishes[eid+'--'+pid];
+function solve(ppl){
+  const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+  const cand=sh(ppl).map(p=>({p,o:ppl.filter(o=>o.id!==p.id&&!(p.ex||[]).includes(o.id)).map(o=>o.id)}));
+  if(cand.some(c=>!c.o.length))return null;
+  cand.sort((a,b)=>a.o.length-b.o.length);
+  const used=new Set(),out={};let steps=0;
+  const go=i=>{if(i===cand.length)return true;if(++steps>300000)return false;
+    for(const r of sh(cand[i].o)){if(used.has(r))continue;used.add(r);out[cand[i].p.id]=r;if(go(i+1))return true;used.delete(r)}
+    return false};
+  return go(0)?out:null;
+}
+function flashHtml(){return flash?`<div class="note ${flash.bad?'':'ok'}" role="status">${esc(flash.t)}</div>`:''}
+
+/* ---------- participant view ---------- */
+function meView(){
+  const drawn=events.filter(e=>e.pairs);
+  if(!drawn.length)return`<div class="card"><h2>No draw yet</h2><p class="mute">Your organiser hasn't drawn names yet. Check back once they let you know it's done.</p></div>`;
+  let e=ev(meEv);if(!e||!e.pairs){e=drawn[0];meEv=e.id}
+  const pick=drawn.length>1?`<label for="evsel">Which Secret Santa?</label><select id="evsel">${drawn.map(d=>`<option value="${esc(d.id)}" ${d.id===e.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select>`:'';
+  const pid=ls.get('ss-me-'+e.id),me=e.people.find(p=>p.id===pid);
+  const when=e.date?` · exchange ${esc(fmtDate(e.date))}`:'';
+  if(!me)return`<div class="card"><h2>${esc(e.name)}</h2><p class="mute">${e.people.length} people${when}</p>${pick}
+    <form id="who"><label for="nm">Enter your name</label><input id="nm" autocomplete="given-name" placeholder="As the organiser wrote it" required>
+    ${flashHtml()}<button class="btn wide">Reveal who I'm buying for</button></form>
+    <p class="mute small">Only type your own name — no peeking at other people's!</p></div>`;
+  const rc=e.people.find(p=>p.id===dec(e.pairs[me.id],e.salt));
+  const theirs=rc&&wishOf(e.id,rc.id),mine=wishOf(e.id,me.id);
+  const val=draft??(mine?mine.text:'');
+  return`${pick?`<div class="card">${pick}</div>`:''}
+  <div class="tag" role="img" aria-label="You are buying a gift for ${esc(rc?rc.name:'unknown')}"><small>Hi ${esc(me.name)}, you're Secret Santa for</small><strong>${esc(rc?rc.name:'—')}</strong><small>${esc(e.name)}${when}</small></div>
+  <div class="budget"><b>${money(e.budget)}</b><span>Please keep your gift within the <strong>${money(e.budget)} limit</strong> so it's fair for everyone.</span></div>
+  <div class="card"><h2>${esc(rc?rc.name:'Their')}'s wishlist</h2>${theirs&&theirs.text.trim()?`<p class="wish">${esc(theirs.text)}</p>`:`<p class="mute">Nothing added yet — check back closer to the day.</p>`}</div>
+  <div class="card"><h2>Your wishlist</h2><p class="mute">Your Secret Santa will see this. Ideas within ${money(e.budget)} help them most.</p>
+    <label for="wl">Gift ideas</label><textarea id="wl" maxlength="1500" placeholder="e.g. Fluffy socks (size 7), a mystery novel, dark chocolate…">${esc(val)}</textarea>
+    ${flashHtml()}<button class="btn go wide" data-act="savewl">Save my wishlist</button>
+    ${mine&&mine.at?`<p class="mute small">Last saved ${esc(new Date(mine.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</p>`:''}</div>
+  <button class="btn ghost wide" data-act="notme">Not ${esc(me.name)}? Switch name</button>`;
+}
+
+/* ---------- organiser view ---------- */
+function adminView(){
+  if(!admin)return`<div class="card"><h2>Organiser sign-in</h2><p class="mute">Only the organiser can create events and draw names. Participants don't need this — just use "My draw".</p>
+    <form id="login"><label for="em">Email</label><input id="em" type="email" autocomplete="username" required><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>${flashHtml()}<button class="btn wide">Sign in</button></form></div>`;
+  const list=events.length?`<ul class="evs">${events.map(e=>`<li><button data-act="sel" data-id="${esc(e.id)}" aria-current="${e.id===sel}"><span><b>${esc(e.name)}</b><br><span class="mute small">${e.people.length} people · ${money(e.budget)}</span></span><span class="pill ${e.pairs?'ok':''}">${e.pairs?'Drawn':'Not drawn'}</span></button></li>`).join('')}</ul>`:`<p class="mute">No events yet — create your first one below.</p>`;
+  const e=ev(sel);
+  return`<div class="card"><div class="pr"><h2 style="flex:1">Your events</h2><button class="btn ghost" data-act="logout">Sign out</button></div>${list}
+    <h3>New event</h3><form id="newev"><label for="en">Event name</label><input id="en" placeholder="e.g. Family Christmas 2026" maxlength="60" required>
+    <div class="row"><div><label for="eb">Limit (£)</label><input id="eb" type="number" min="1" step="1" value="25" inputmode="numeric"></div><div><label for="ed">Exchange date</label><input id="ed" type="date"></div></div>
+    <button class="btn wide">Create event</button></form></div>${e?eventEditor(e):''}`;
+}
+function eventEditor(e){
+  const locked=!!e.pairs,n=e.people.length;
+  const people=n?`<ul class="pp">${e.people.map(p=>{const o=opts(e,p),ex=p.ex||[],w=wishOf(e.id,p.id);
+    return`<li><div class="pr"><b>${esc(p.name)}</b>${w&&w.text.trim()?'<span class="pill ok">Wishlist</span>':''}<span class="mute small">can draw ${o.length} of ${n-1}</span>${locked?'':`<button class="x" data-act="rm" data-id="${esc(p.id)}" aria-label="Remove ${esc(p.name)}">✕</button>`}</div>
+    ${n>1?`<details data-pid="${esc(p.id)}" ${openEx.has(p.id)?'open':''}><summary>Won't draw${ex.length?` (${ex.length})`:''}…</summary><div class="chips">${e.people.filter(x=>x.id!==p.id).map(x=>`<button data-act="ex" data-p="${esc(p.id)}" data-x="${esc(x.id)}" aria-pressed="${ex.includes(x.id)}" ${locked?'disabled':''}>${esc(x.name)}</button>`).join('')}</div><p class="mute small">Tap a name so ${esc(p.name)} can't draw them. At least one name must stay available.</p></details>`:''}</li>`}).join('')}</ul>`:`<p class="mute">Add at least three people to draw names.</p>`;
+  const conf=(k,q,yes)=>confirmFor===k?`<div class="confirm"><span>${q}</span><button class="btn" data-act="${yes}">Yes</button><button class="btn ghost" data-act="cancel">Cancel</button></div>`:'';
+  const pairs=locked&&showPairs?`<ul class="pairs">${e.people.map(p=>{const r=e.people.find(x=>x.id===dec(e.pairs[p.id],e.salt));return`<li><span>${esc(p.name)}</span><span>→ <b>${esc(r?r.name:'?')}</b></span></li>`}).join('')}</ul>`:'';
+  return`<div class="card"><h2>${esc(e.name)}</h2>
+   <div class="row"><div><label for="bud">Limit (£)</label><input id="bud" type="number" min="1" step="1" value="${esc(e.budget)}" inputmode="numeric"></div><div><label for="dt">Exchange date</label><input id="dt" type="date" value="${esc(e.date||'')}"></div></div>
+   <h3>Participants (${n})</h3>
+   ${locked?'<div class="note ok">Names are drawn. Reset the draw to change people or exclusions.</div>':`<form id="addp" class="row"><div><label for="pn">Add a name</label><input id="pn" maxlength="40" placeholder="Name" autocomplete="off"></div><button class="btn alt" style="flex:0 0 auto">Add</button></form>`}
+   ${flashHtml()}${people}
+   ${locked?`<button class="btn ghost wide" data-act="pairs">${showPairs?'Hide pairings':'Show all pairings (spoilers!)'}</button>${pairs}<button class="btn ghost wide" data-act="ask" data-k="reset">Reset draw</button>${conf('reset','Clear the draw? Everyone gets a new person.','reset')}`:`<button class="btn go wide" data-act="draw" ${n<3?'disabled':''}>Draw names</button>`}
+   <p class="mute small">Send everyone this page's link. They open "My draw" and type their name — no account needed.</p>
+   <button class="btn ghost wide" data-act="ask" data-k="del">Delete event</button>${conf('del','Delete this event and its wishlists?','delete')}</div>`;
+}
+
+function render(){
+  const a=document.activeElement,fid=a&&a.id,fv=a&&'value'in a?a.value:null,ss=a&&a.selectionStart;
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===view?'page':'false'));
+  let h;
+  if(setup)h=`<div class="card"><h2>Almost there</h2><p class="mute">This app isn't connected to its database yet. The organiser needs to paste the Firebase settings into <b>config.js</b>.</p></div>`;
+  else if(offline)h=`<div class="card"><h2>Can't reach the draw</h2><p class="mute">Check your internet connection and reload the page.</p></div>`;
+  else if(!loaded)h=`<div class="card"><h2>Unwrapping…</h2><p class="mute">Loading your Secret Santa.</p></div>`;
+  else h=view==='admin'?adminView():meView();
+  $('#app').innerHTML=h;
+  if(fid){const n=document.getElementById(fid);if(n&&fv!=null&&n.tagName!=='SELECT'){n.value=fv;n.focus();try{n.setSelectionRange(ss,ss)}catch(e){}}}
+}
+
+/* ---------- actions ---------- */
+function saveEv(e,patch){const body=Object.assign(clone(e.raw),patch);return put('events/'+e.id,body)}
+document.addEventListener('click',ev0=>{
+  const b=ev0.target.closest('[data-act]');if(!b)return;const act=b.dataset.act;flash=null;
+  if(act==='logout'){signOut(auth);return}
+  if(act==='tab'){location.hash=b.dataset.v==='admin'?'admin':'';return}
+  if(act==='sel'){sel=b.dataset.id;ls.set('ss-sel',sel);confirmFor=null;showPairs=false;openEx.clear();render();return}
+  const e=ev(view==='admin'?sel:meEv);
+  if(!e)return;
+  if(act==='notme'){ls.set('ss-me-'+e.id,null);draft=null;render();return}
+  if(act==='savewl'){const t=$('#wl').value;const me=ls.get('ss-me-'+e.id);put('wishes/'+e.id+'--'+me,{text:t,at:Date.now(),event:e.id}).then(ok=>{if(ok){draft=null;say('Wishlist saved')}});return}
+  if(act==='rm'){const id=b.dataset.id;saveEv(e,{people:e.people.filter(p=>p.id!==id).map(p=>({...p,ex:(p.ex||[]).filter(x=>x!==id)}))});return}
+  if(act==='ex'){const p=e.people.find(x=>x.id===b.dataset.p),x=b.dataset.x,ex=p.ex||[];
+    if(!ex.includes(x)&&opts(e,p).length<=1){say(`${p.name} must have at least one person they can draw.`,true);return}
+    saveEv(e,{people:e.people.map(o=>o.id===p.id?{...o,ex:ex.includes(x)?ex.filter(y=>y!==x):[...ex,x]}:o)});return}
+  if(act==='draw'){const r=solve(e.people);if(!r){say('No valid draw is possible with these exclusions. Try freeing up a few names.',true);return}
+    const pairs={};for(const k in r)pairs[k]=enc(r[k],e.salt);saveEv(e,{pairs,drawnAt:Date.now()}).then(ok=>{if(ok)say('Names drawn! Everyone can now open "My draw".')});return}
+  if(act==='pairs'){showPairs=!showPairs;render();return}
+  if(act==='ask'){confirmFor=b.dataset.k;render();return}
+  if(act==='cancel'){confirmFor=null;render();return}
+  if(act==='reset'){confirmFor=null;showPairs=false;saveEv(e,{pairs:null,drawnAt:null,salt:rid()});return}
+  if(act==='delete'){confirmFor=null;for(const p of e.people)if(wishOf(e.id,p.id))del('wishes/'+e.id+'--'+p.id);del('events/'+e.id);sel=null;return}
+});
+document.addEventListener('submit',x=>{
+  x.preventDefault();flash=null;const f=x.target;
+  if(f.id==='login'){const b=f.querySelector('button');b.disabled=true;signInWithEmailAndPassword(auth,$('#em').value.trim(),$('#pw').value).catch(()=>say('Email or password not recognised.',true)).finally(()=>{b.disabled=false});return}
+  if(f.id==='newev'){const name=$('#en').value.trim();if(!name)return;const id=rid();sel=id;ls.set('ss-sel',id);
+    put('events/'+id,{name,budget:Math.max(1,Math.round(+$('#eb').value||25)),date:$('#ed').value||'',salt:rid(),people:[],pairs:null,created:Date.now()});$('#en').value='';return}
+  if(f.id==='addp'){const e=ev(sel),n=$('#pn').value.trim().replace(/\s+/g,' ');if(!n||!e)return;
+    if(e.people.some(p=>norm(p.name)===norm(n))){say(`${n} is already on the list.`,true);return}
+    $('#pn').value='';saveEv(e,{people:[...e.people,{id:rid(),name:n,ex:[]}]});return}
+  if(f.id==='who'){const e=ev(meEv),p=e&&e.people.find(o=>norm(o.name)===norm($('#nm').value));
+    if(!p){say(`That name isn't on the list for ${e?e.name:'this event'}. Check the spelling with your organiser.`,true);return}
+    ls.set('ss-me-'+e.id,p.id);ls.set('ss-ev',e.id);draft=null;render();scrollTo(0,0)}
+});
+document.addEventListener('change',x=>{
+  const t=x.target;if(t.id==='evsel'){meEv=t.value;ls.set('ss-ev',meEv);flash=null;draft=null;render();return}
+  const e=ev(sel);if(!e)return;
+  if(t.id==='bud'){const v=Math.max(1,Math.round(+t.value||25));if(v!==e.budget)saveEv(e,{budget:v})}
+  if(t.id==='dt'&&t.value!==(e.date||''))saveEv(e,{date:t.value});
+});
+document.addEventListener('input',x=>{if(x.target.id==='wl')draft=x.target.value});
+document.addEventListener('toggle',x=>{const d=x.target;if(d.dataset&&d.dataset.pid)d.open?openEx.add(d.dataset.pid):openEx.delete(d.dataset.pid)},true);
+addEventListener('hashchange',()=>{view=location.hash==='#admin'?'admin':'me';flash=null;render()});
+
+/* ---------- data ---------- */
+if(!firebaseConfig||!firebaseConfig.apiKey||/PASTE/.test(firebaseConfig.apiKey)){setup=true;render()}
+else{
+  const app=initializeApp(firebaseConfig);db=getFirestore(app);auth=getAuth(app);
+  const timer=setTimeout(()=>{if(!loaded){offline=true;render()}},10000);
+  onAuthStateChanged(auth,u=>{admin=!!u;if(admin&&!ev(sel)&&events[0])sel=events[0].id;flash=null;render()});
+  onSnapshot(collection(db,'events'),s=>{
+    events=s.docs.map(x=>{const r=x.data()||{};return{id:x.id,raw:r,name:String(r.name||'Untitled'),budget:Number(r.budget)||25,date:typeof r.date==='string'?r.date:'',salt:String(r.salt||''),pairs:r.pairs&&typeof r.pairs==='object'?r.pairs:null,created:+r.created||0,people:Array.isArray(r.people)?r.people.filter(p=>p&&p.id).map(p=>({id:String(p.id),name:String(p.name||''),ex:Array.isArray(p.ex)?p.ex.map(String):[]})):[]}}).sort((a,b)=>b.created-a.created);
+    loaded=true;offline=false;clearTimeout(timer);
+    if(admin&&!ev(sel)&&events[0])sel=events[0].id;
+    render();
+  },()=>{clearTimeout(timer);offline=!loaded;render()});
+  onSnapshot(collection(db,'wishes'),s=>{const w={};for(const x of s.docs){const r=x.data()||{};w[x.id]={text:String(r.text||''),at:+r.at||0}}wishes=w;render()},()=>{});
+}
+}
+</script>
+</body>
+</html>

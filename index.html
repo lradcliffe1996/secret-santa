@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Secret Santa Draw</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#160b0e);--card:light-dark(#fff,#24141a);--ink:light-dark(#2a1418,#f7eef0);--mute:light-dark(#76585e,#c3a7ad);--red:#a3172f;--red2:light-dark(#fbe9ec,#3a1820);--pine:light-dark(#1d5a3a,#7fd1a2);--pine2:light-dark(#e6f3ec,#15301f);--gold:#e9b44c;--line:light-dark(#ecdfe2,#3d2a30)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",system-ui,sans-serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;font-size:16px}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--red);color:#fff;padding:22px 0 0;position:relative;overflow:hidden}
+header svg.snow{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+.brand{display:flex;align-items:center;gap:12px;position:relative}
+.brand h1{font-size:clamp(32px,8vw,44px)}
+.brand p{margin:2px 0 0;opacity:.85;font-size:15px}
+nav{display:flex;gap:6px;margin-top:18px;position:relative}
+nav button{flex:1;border:0;border-radius:14px 14px 0 0;padding:12px;min-height:48px;background:rgba(255,255,255,.14);color:#fff;font-weight:800}
+nav button[aria-current=page]{background:var(--bg);color:var(--red)}
+main{padding:20px 0 48px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 1px 0 var(--line)}
+.card h2{font-size:24px;margin-bottom:6px}.card h3{font-size:19px;margin:14px 0 8px}
+.mute{color:var(--mute);font-size:15px}.small{font-size:14px}
+label{display:block;font-weight:800;font-size:15px;margin:12px 0 4px}
+input,textarea,select{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 12px;min-height:46px}
+textarea{min-height:130px;resize:vertical}
+.row{display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap}.row>*{flex:1 1 140px}
+.btn{border:0;border-radius:12px;min-height:46px;padding:1
